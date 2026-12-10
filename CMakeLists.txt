@@ -48,6 +48,12 @@ if(IMGUIZMO_BUILD_EXAMPLE)
     target_link_libraries(imguizmo PUBLIC imgui)
 endif()
 
+if(TARGET ImGui)
+    target_link_libraries(imguizmo PUBLIC ImGui)
+else()
+    message(FATAL_ERROR "ImGuizmo requires an existing ImGui target")
+endif()
+
 if(IMGUIZMO_BUILD_EXAMPLE)
     add_subdirectory(example)
 endif()
